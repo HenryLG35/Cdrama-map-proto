@@ -3,7 +3,8 @@ import { readFileSync, statSync } from "node:fs";
 
 const at = (f) => new URL(`./public/${f}`, import.meta.url);
 const html = readFileSync(at("index.html"), "utf8");
-for (const [, ref] of html.matchAll(/(?:src|href)="\/([^"]+)"/g)) statSync(at(ref));
+// /_vercel/* is served by Vercel at runtime, so it has no local file.
+for (const [, ref] of html.matchAll(/(?:src|href)="\/(?!_vercel\/)([^"]+)"/g)) statSync(at(ref));
 const { dramas, clusters, tags, eras, regions } = JSON.parse(readFileSync(at("dramas.json"), "utf8"));
 const bad = dramas.filter((d) => !d.t || !d.o || !clusters[d.c] || !eras[d.e] || !(d.reg === -1 || regions[d.reg]) || d.g.some((t) => !tags[t]) ||
   d.n.length !== 20 || d.n.some((j) => !dramas[j]) || d.p.some((v) => !(Math.abs(v) <= 1.0001)));

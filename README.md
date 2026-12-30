@@ -1,7 +1,7 @@
 # C-Drama Map
 
 An interactive 2D map of 1,707 Chinese-language dramas (mostly Mainland, Hong Kong and Taiwan), arranged by
-story similarity. It is a static site: no backend, no framework, no runtime API calls.
+story similarity. It is a static site: no backend and no framework. The hosted version uses Vercel Web Analytics to count visits.
 
 ![The map with The Eternal Love selected, its details on the left and its most similar dramas on the right](docs/screenshot.jpg)
 
