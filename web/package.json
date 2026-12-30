@@ -1,0 +1,9 @@
+{
+  "name": "cdrama-map",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node check.mjs",
+    "dev": "npx --yes serve public"
+  }
+}

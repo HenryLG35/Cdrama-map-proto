@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-Drama Map</title>
+<meta name="description" content="Chinese dramas arranged by story similarity. Search, filter and hop between similar shows.">
+<meta property="og:title" content="C-Drama Map">
+<meta property="og:description" content="1,707 Chinese dramas arranged by story similarity.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/dramas.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="map" tabindex="0" aria-label="Map of dramas. Drag to pan, scroll to zoom, click a dot for details. Use search for keyboard access."></canvas>
+
+<section id="controls" aria-label="Search and filters">
+  <header>
+    <h1>C-Drama Map</h1>
+    <button id="collapse" type="button" aria-expanded="true" aria-controls="filters">Hide filters</button>
+  </header>
+  <div class="search">
+    <input id="q" type="search" placeholder="Title, 中文, alias, tag or keyword" aria-label="Search dramas" autocomplete="off" spellcheck="false">
+    <ul id="results" hidden></ul>
+  </div>
+  <div id="filters">
+    <label class="row">Era
+      <select id="era">
+        <option value="">All Eras</option>
+        <option>Costume</option>
+        <option>Xianxia / Wuxia</option>
+        <option>Republican</option>
+        <option>Modern</option>
+      </select>
+    </label>
+    <label class="row">Region
+      <select id="region">
+        <option value="">All</option>
+        <option>Mainland</option>
+        <option>Hong Kong</option>
+        <option>Taiwan</option>
+      </select>
+    </label>
+    <label class="row" title="Rating by Bangumi users">Rating <input id="rating" type="range" min="0" max="9" step="0.5" value="0"><output id="ratingOut">Any</output></label>
+    <label class="row">Votes <input id="votes" type="range" min="0" max="8" step="1" value="0"><output id="votesOut">1+</output></label>
+    <div class="taghead"><span>Tags</span>
+      <div class="seg" role="group" aria-label="Match selected tags">
+        <button type="button" data-mode="any" aria-pressed="true">Any</button><button type="button" data-mode="all" aria-pressed="false">All</button>
+      </div>
+    </div>
+    <div id="tags"></div>
+  </div>
+  <footer>
+    <span id="count" role="status">Loading…</span>
+    <button id="reset" type="button" hidden>Clear</button>
+  </footer>
+</section>
+
+<aside id="detail" aria-label="Drama details" hidden></aside>
+<aside id="similar" aria-label="Similar dramas" hidden></aside>
+<div id="tip" hidden></div>
+<div id="hint">Press <kbd>L</kbd> to toggle labels</div>
+<div id="credits">Data: <a href="https://github.com/bangumi/Archive" target="_blank" rel="noopener">Bangumi Archive</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>, adapted) and <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>). Tags, synopses and some English titles are machine-made.</div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

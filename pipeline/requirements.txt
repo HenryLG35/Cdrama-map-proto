@@ -1,0 +1,8 @@
+# Install torch first: pip install torch --index-url https://download.pytorch.org/whl/cu128
+hdbscan==0.8.44
+numpy==2.4.6
+opencc-python-reimplemented==0.1.7
+requests==2.34.2
+scikit-learn==1.9.1
+sentence-transformers==6.3.0
+umap-learn==0.6.1
